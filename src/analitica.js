@@ -46,4 +46,53 @@ function ticketPromedio(ventas) {
     return totalVendido(ventas) / validas;
 }
 
-module.exports = { valorVenta, totalVendido, unidadesVendidas, ventaMayor, ticketPromedio };
+// Normalizar texto
+function normalizar(texto) {
+    return texto.toLowerCase().trim();
+}
+
+//total vendido por ciudad 
+function totalPorCiudad(ventas) {
+    const totales = {};
+    for (const venta of ventas) {
+        const ciudad = normalizar(venta.ciudad);
+        if (totales[ciudad] === undefined) {
+            totales[ciudad] = 0;
+        }
+        totales[ciudad] = totales[ciudad] + valorVenta(venta);
+    }
+    return totales;
+}
+
+//unidades vendidas por producto 
+function unidadesPorProducto(ventas) {
+    const unidades = {};
+    for (const venta of ventas) {
+        const producto = venta.producto.trim();
+        if (unidades[producto] === undefined) {
+            unidades[producto] = 0;
+        }
+        unidades[producto] = unidades[producto] + venta.cantidad;
+    }
+    return unidades;
+}
+
+// productos que más dinero generaron
+function topProductos(ventas, cuantos) {
+    const totales = {};
+    for (const venta of ventas) {
+        const producto = venta.producto.trim();
+        if (totales[producto] === undefined) {
+            totales[producto] = 0;
+        }
+        totales[producto] = totales[producto] + valorVenta(venta);
+    }
+
+    const lista = Object.entries(totales);    
+    lista.sort((a, b) => b[1] - a[1]);         
+    return lista.slice(0, cuantos);              
+}
+module.exports = {
+    valorVenta, totalVendido, unidadesVendidas, ventaMayor, ticketPromedio,
+    normalizar, totalPorCiudad, unidadesPorProducto, topProductos
+};
